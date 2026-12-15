@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Alur Seleksi Rekrutmen</title>
+<meta name="claude:search" content="Diagram alur seleksi rekrutmen berupa kotak-kotak berwarna yang dihubungkan panah, dari template lamaran sampai lulus seleksi. Kotak yang punya tautan bisa diklik untuk membuka halaman lamaran, checker, soal tes, dan tes papikostik. Mirip flowchart atau bagan proses.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F5F7; --ink:#13232B; --muted:#5A6B73; --link:#1D5FD1; --arrow:#2B3C45;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#0E171C; --ink:#E6EEF1; --muted:#93A5AD; --link:#8DB4FF; --arrow:#9FB2BB; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#0E171C; --ink:#E6EEF1; --muted:#93A5AD; --link:#8DB4FF; --arrow:#9FB2BB; color-scheme:dark; }
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.35}
+header{padding:28px clamp(16px,4vw,48px) 0;max-width:760px}
+h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:-.02em}
+header p{margin:0;color:var(--muted);font-size:16px}
+.scroller{overflow-x:auto;padding:32px clamp(16px,4vw,48px) 56px}
+.stage{position:relative;width:max-content}
+svg.lines{position:absolute;inset:0;pointer-events:none;overflow:visible;color:var(--arrow)}
+svg.lines path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}
+.flow{display:grid;grid-template-columns:repeat(6,auto);column-gap:64px;row-gap:72px;align-items:center}
+.flow>*{position:relative}
+.cell{display:inline-flex;flex-direction:column;align-items:stretch;gap:8px;text-decoration:none;color:inherit}
+.box{min-width:170px;padding:16px 20px;border-radius:16px;background:var(--c);color:var(--on,#fff);font-weight:700;font-size:18px;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s}
+.box ul{margin:0;padding-left:20px;text-align:left;font-weight:500;font-size:17px}
+a.cell:hover .box{transform:translateY(-3px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:18px}
+.url{width:0;min-width:100%;font-size:13px;color:var(--link);text-decoration:underline;overflow-wrap:anywhere;text-align:center}
+.static{cursor:default}
+.kids{grid-column:3;grid-row:2;display:flex;gap:32px;align-items:flex-start;justify-content:center}
+.s1{--c:#0B7A75}.s2{--c:#4A55C9}.s3{--c:#7A3FC4}.s4{--c:#C2570C}.s5{--c:#C93C3C}.s6{--c:#B8337A}
+.s7{--c:#1F8A4C}.s8{--c:#1F6FB8}.s9{--c:#F2B705;--on:#2A2100}
+@media (prefers-reduced-motion:reduce){.box{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Alur Seleksi Rekrutmen</h1>
+  <p>Klik kotak yang punya tautan untuk membuka halamannya di tab baru. Geser ke samping jika tampilan terpotong.</p>
+</header>
+<div class="scroller">
+  <div class="stage" id="stage">
+    <svg class="lines" id="lines" aria-hidden="true">
+      <defs>
+        <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g id="paths"></g>
+    </svg>
+    <div class="flow">
+      <a class="cell s1" id="n1" style="grid-column:1;grid-row:1" href="https://lamaran-ssi.vercel.app" target="_blank" rel="noopener noreferrer">
+        <div class="box">Template lamaran</div><span class="url">https://lamaran-ssi.vercel.app</span>
+      </a>
+      <div class="cell s2 static" id="n2" style="grid-column:2;grid-row:1"><div class="box">filter lamaran</div></div>
+      <div class="cell s4 static" id="n3" style="grid-column:3;grid-row:1;justify-self:center"><div class="box">Test</div></div>
+      <div class="cell s7 static" id="n4" style="grid-column:4;grid-row:1"><div class="box">Interview</div></div>
+      <div class="cell s8 static" id="n5" style="grid-column:5;grid-row:1"><div class="box">Kelengkapan Dokumentasi</div></div>
+      <div class="cell s9 static" id="n6" style="grid-column:6;grid-row:1"><div class="box">Lulus Seleksi</div></div>
+
+      <a class="cell s3" id="checker" style="grid-column:2;grid-row:2;align-self:start" href="https://checker-hcc.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <div class="box">checker</div><span class="url">https://checker-hcc.vercel.app/</span>
+      </a>
+
+      <div class="kids">
+        <a class="cell s5" id="soal" href="https://ssi-rekrut.vercel.app/soal.html" target="_blank" rel="noopener noreferrer">
+          <div class="box"><ul><li>kemampuan dasar</li><li>Psykotesrt &amp; buta warna</li></ul></div>
+          <span class="url">https://ssi-rekrut.vercel.app/soal.html</span>
+        </a>
+        <a class="cell s6" id="papi" href="https://ssi-rekrut.vercel.app/papikopstik.html" target="_blank" rel="noopener noreferrer">
+          <div class="box">papikopstik</div>
+          <span class="url">https://ssi-rekrut.vercel.app/papikopstik.html</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var LINKS = [
+  ["n1","n2","h"],["n2","n3","h"],["n3","n4","h"],["n4","n5","h"],["n5","n6","h"],
+  ["n2","checker","v"],["n3","soal","v"],["n3","papi","v"]
+];
+function boxOf(id){ return document.getElementById(id).querySelector(".box"); }
+function draw(){
+  var stage = document.getElementById("stage"), svg = document.getElementById("lines");
+  var s = stage.getBoundingClientRect();
+  svg.setAttribute("width", s.width); svg.setAttribute("height", s.height);
+  var out = "";
+  LINKS.forEach(function(l){
+    var a = boxOf(l[0]).getBoundingClientRect(), b = boxOf(l[1]).getBoundingClientRect();
+    var d;
+    if (l[2] === "h") {
+      var y = a.top + a.height / 2 - s.top;
+      d = "M" + (a.right - s.left) + " " + y + " H" + (b.left - s.left);
+    } else {
+      var x1 = a.left + a.width / 2 - s.left, y1 = a.bottom - s.top;
+      var x2 = b.left + b.width / 2 - s.left, y2 = b.top - s.top, ym = (y1 + y2) / 2;
+      d = Math.abs(x1 - x2) < 2 ? "M" + x1 + " " + y1 + " V" + y2
+        : "M" + x1 + " " + y1 + " V" + ym + " H" + x2 + " V" + y2;
+    }
+    out += '<path d="' + d + '" marker-end="url(#ah)"/>';
+  });
+  document.getElementById("paths").innerHTML = out;
+}
+draw();
+window.addEventListener("load", draw);
+window.addEventListener("resize", draw);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+if (window.ResizeObserver) new ResizeObserver(draw).observe(document.getElementById("stage"));
+</script>
+</body>
+</html>
